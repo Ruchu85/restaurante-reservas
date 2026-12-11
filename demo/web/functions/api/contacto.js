@@ -48,6 +48,10 @@ export async function onRequestPost({ request, env }) {
   // De qué campaña o enlace viene la solicitud (lo rellena formulario.js).
   const origen = String(datos.origen || "").trim().slice(0, 200);
   const preferencia = String(datos.preferencia || "").trim().slice(0, 80);
+  // Identificador de clic de Google Ads: permite subir después la conversión
+  // a Google Ads sin poner su etiqueta ni cookies en la web.
+  const gclid = String(datos.gclid || "").trim().slice(0, 200);
+  const pagina = String(datos.pagina || "").trim().slice(0, 120);
 
   if (!nombre || !restaurante || !email) {
     return json(400, { ok: false, error: "Faltan nombre, restaurante o email." });
@@ -67,11 +71,20 @@ export async function onRequestPost({ request, env }) {
     return json(400, { ok: false, error: "El mensaje es demasiado largo." });
   }
 
+  // 1) Guardarla en la base de datos: así se puede hacer el seguimiento aunque
+  // el aviso por correo se pierda, y medir de qué anuncio vino.
+  const guardada = await guardar(env, {
+    nombre: nombre.slice(0, 200), restaurante: restaurante.slice(0, 200), email: email.slice(0, 200),
+    telefono: telefono.slice(0, 50) || null, mesas: mesas.slice(0, 50) || null,
+    tiene_web: tieneWeb.slice(0, 80) || null, preferencia: preferencia || null,
+    mensaje: mensaje || null, origen: origen || null, pagina: pagina || null, gclid: gclid || null,
+  });
+
   const clave = env.RESEND_API_KEY;
   const remitente = env.RESEND_FROM_EMAIL;
   if (!clave || !remitente) {
     console.error("Faltan RESEND_API_KEY o RESEND_FROM_EMAIL en el entorno");
-    return json(500, { ok: false, error: "El formulario no está disponible ahora mismo." });
+    return guardada ? exito(tipo) : json(500, { ok: false, error: "El formulario no está disponible ahora mismo." });
   }
 
   const filas = [
@@ -83,6 +96,8 @@ export async function onRequestPost({ request, env }) {
     ["¿Tiene web?", tieneWeb || "—"],
     ["Cómo prefiere empezar", preferencia || "—"],
     ["Origen", origen || "directo"],
+    ["Página", pagina || "—"],
+    ["Google Ads", gclid ? "sí (gclid)" : "no"],
   ];
 
   const texto =
@@ -115,18 +130,36 @@ export async function onRequestPost({ request, env }) {
 
     if (!r.ok) {
       console.error("Resend respondió", r.status, await r.text());
-      return json(502, { ok: false, error: "No se pudo enviar. Escríbeme a " + DESTINO });
+      if (!guardada) return json(502, { ok: false, error: "No se pudo enviar. Escríbeme a " + DESTINO });
     }
-    // Sin JavaScript el navegador envía el formulario a pelo y esperaría ver
-    // JSON en pantalla. En ese caso se redirige a una página de gracias.
-    if (tipo.includes("form-urlencoded") || tipo.includes("multipart/form-data")) {
-      return new Response(null, { status: 303, headers: { Location: "/gracias" } });
-    }
-    return json(200, { ok: true });
+    return exito(tipo);
   } catch (e) {
     console.error("Fallo enviando el formulario:", e);
-    return json(502, { ok: false, error: "No se pudo enviar. Escríbeme a " + DESTINO });
+    return guardada ? exito(tipo) : json(502, { ok: false, error: "No se pudo enviar. Escríbeme a " + DESTINO });
   }
+}
+
+// Sin JavaScript el navegador envía el formulario a pelo y esperaría ver
+// JSON en pantalla. En ese caso se redirige a una página de gracias.
+function exito(tipo) {
+  if (tipo.includes("form-urlencoded") || tipo.includes("multipart/form-data")) {
+    return new Response(null, { status: 303, headers: { Location: "/gracias" } });
+  }
+  return json(200, { ok: true });
+}
+
+async function guardar(env, fila) {
+  const url = env.SUPABASE_URL, clave = env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !clave) { console.error("Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY"); return false; }
+  try {
+    const r = await fetch(`${url}/rest/v1/solicitudes_web`, {
+      method: "POST",
+      headers: { apikey: clave, Authorization: `Bearer ${clave}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(fila),
+    });
+    if (!r.ok) { console.error("Supabase respondió", r.status, await r.text()); return false; }
+    return true;
+  } catch (e) { console.error("Fallo guardando la solicitud:", e); return false; }
 }
 
 export function onRequest() {

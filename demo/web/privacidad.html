@@ -68,7 +68,7 @@
 
       <h2>Qué datos se recogen y para qué</h2>
       <h3>Formulario de prueba gratuita</h3>
-      <p>Cuando lo rellenas se recogen el nombre, el nombre del restaurante y el correo electrónico, y, si decides añadirlos, el teléfono, el número de mesas, si tienes web y cómo prefieres empezar. También se guarda, si llegaste desde un enlace de una campaña, el origen de ese enlace (por ejemplo, el nombre de la campaña).</p>
+      <p>Cuando lo rellenas se recogen el nombre, el nombre del restaurante y el correo electrónico, y, si decides añadirlos, el teléfono, el número de mesas, si tienes web y cómo prefieres empezar. También se guarda, si llegaste desde un enlace de una campaña, el origen de ese enlace (por ejemplo, el nombre de la campaña) y, si llegaste desde un anuncio de Google, el identificador de ese clic (<em>gclid</em>), un código que pone Google en el enlace del anuncio.</p>
       <ul>
         <li><strong>Finalidad:</strong> atender tu solicitud, contestarte y, si lo pides, montarte la prueba de tres meses.</li>
         <li><strong>Base legal:</strong> tu consentimiento (art. 6.1.a RGPD), que das al marcar la casilla del formulario, y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b).</li>
@@ -79,7 +79,9 @@
       <p>Si escribes a la dirección de contacto, se tratan tu dirección y el contenido del mensaje para contestarte. Base legal: tu consentimiento o el interés legítimo en responder a una consulta que tú has iniciado.</p>
 
       <h3>Datos de navegación</h3>
-      <p>El alojamiento del sitio registra, como cualquier servidor web, datos técnicos de cada visita (dirección IP, fecha, página solicitada y navegador) por razones de seguridad y funcionamiento. Además, el sitio usa <strong>Vercel Web Analytics</strong> para contar visitas de forma agregada. Esta herramienta no utiliza cookies ni guarda datos que te identifiquen personalmente.</p>
+      <p>El alojamiento del sitio registra, como cualquier servidor web, datos técnicos de cada visita (dirección IP, fecha, página solicitada y navegador) por razones de seguridad y funcionamiento. No se usa ninguna herramienta de analítica con cookies.</p>
+      <h3>Medición de los anuncios</h3>
+      <p>Cita-Lista se anuncia en Google. Para saber qué anuncios traen solicitudes, si rellenas el formulario después de llegar desde uno, se le comunica a Google Ads el identificador del clic (<em>gclid</em>) y la fecha de la solicitud, sin tu nombre, tu correo ni ningún otro dato tuyo. En la web no hay etiquetas ni cookies de Google. Base legal: interés legítimo (art. 6.1.f RGPD) en medir la eficacia de la publicidad; puedes oponerte escribiéndome.</p>
 
       <h3>Contactos comerciales (correos que no has pedido)</h3>
       <p>Si recibes un correo mío sin haber rellenado el formulario, es porque esa dirección figura en información de acceso público de tu restaurante: su web, su ficha de Google u otras fuentes públicas.</p>
@@ -94,9 +96,11 @@
       <h2>Con quién se comparten los datos</h2>
       <p>Los datos no se venden ni se ceden a terceros con fines publicitarios. Intervienen estos proveedores, que actúan como encargados del tratamiento:</p>
       <ul>
-        <li><strong>Vercel Inc.</strong>: alojamiento del sitio y analítica de visitas. Puede tratar datos en Estados Unidos, con las garantías previstas en el RGPD.</li>
+        <li><strong>Cloudflare, Inc.</strong>: alojamiento del sitio. Puede tratar datos en Estados Unidos, con las garantías previstas en el RGPD.</li>
+        <li><strong>Supabase, Inc.</strong>: base de datos donde se guardan las solicitudes del formulario, en servidores de Londres (Reino Unido, país con decisión de adecuación de la Comisión Europea).</li>
         <li><strong>Resend</strong>: envío del aviso que me llega cuando rellenas el formulario. Puede tratar datos en Estados Unidos, con las garantías previstas en el RGPD.</li>
         <li><strong>Zoho Mail</strong>: buzón de correo donde recibo el aviso y tus mensajes.</li>
+        <li><strong>Google Ireland Ltd.</strong>: solo recibe el identificador del clic en el anuncio, como se explica arriba.</li>
       </ul>
 
       <h2>Cuánto tiempo se conservan</h2>
@@ -108,11 +112,11 @@
 
       <h2>Cookies y almacenamiento en tu navegador</h2>
       <p>Este sitio <strong>no utiliza cookies</strong> ni herramientas de seguimiento publicitario, por lo que no muestra un aviso de cookies.</p>
-      <p>Sí guarda en el <em>almacenamiento de sesión</em> de tu navegador, mientras la pestaña esté abierta, el nombre del restaurante y la campaña del enlace por el que llegaste. Se usa solo para rellenar el formulario y saber de dónde vienes si decides escribirme, y no se envía a ningún servidor hasta que envías el formulario. Se borra al cerrar la pestaña.</p>
+      <p>Sí guarda en el <em>almacenamiento de sesión</em> de tu navegador, mientras la pestaña esté abierta, el nombre del restaurante, la campaña del enlace por el que llegaste y, si vienes de un anuncio, el identificador del clic. Se usa solo para rellenar el formulario y saber de dónde vienes si decides escribirme, y no se envía a ningún servidor hasta que envías el formulario. Se borra al cerrar la pestaña.</p>
       <p>La calculadora realiza sus cálculos en tu navegador y no envía ni guarda lo que escribes.</p>
 
       <h2>Seguridad</h2>
-      <p>La web se sirve cifrada (HTTPS) y el formulario valida los datos en el servidor. Los datos recibidos solo llegan a la bandeja de correo del responsable.</p>
+      <p>La web se sirve cifrada (HTTPS) y el formulario valida los datos en el servidor. Los datos recibidos llegan a la bandeja de correo del responsable y a una base de datos a la que solo él tiene acceso.</p>
 
     </div>
   </div>
@@ -161,8 +165,7 @@
   </div>
 </footer>
 
-<script src="/formulario.js?v=20261005c" defer></script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script src="/formulario.js?v=20261211" defer></script>
 
 </body>
 </html>

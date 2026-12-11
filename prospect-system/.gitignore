@@ -21,3 +21,4 @@ data/*.json
 data/*.txt
 data/*.xlsx
 logs/*.log
+data/google-ads/

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas para tu restaurante por 20 € al mes, sin comerciales | Cita-Lista</title>
+<meta name="description" content="Sistema de reservas y web para restaurantes pequeños por 20 € al mes, sin comisión por comensal. Te lo dejo montado y lo pruebas tres meses gratis. Todo por correo: nadie te llama para venderte nada.">
+<link rel="canonical" href="https://cita-lista.es/prueba">
+<!-- Página de destino de los anuncios: no se indexa para no competir con las páginas de contenido. -->
+<meta name="robots" content="noindex,follow">
+<meta property="og:site_name" content="Cita-Lista">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://cita-lista.es/prueba">
+<meta property="og:title" content="Reservas para tu restaurante por 20 € al mes, sin comerciales">
+<meta property="og:description" content="Te lo dejo montado y lo pruebas tres meses gratis. Sin comisión por comensal y sin permanencia.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cita-lista.es/capturas/02-calendario.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css?v=20261005d">
+<style>
+  .destino { display:grid; gap:32px; align-items:start; padding:36px 0 20px; }
+  @media (min-width: 900px) { .destino { grid-template-columns: 1.05fr 1fr; gap:48px; } }
+  .destino .ventajas { list-style:none; padding:0; margin:0 0 22px; display:grid; gap:14px; }
+  .destino .ventajas li { padding-left:30px; position:relative; line-height:1.5; }
+  .destino .ventajas li::before { content:"✓"; position:absolute; left:0; top:0; font-weight:700; color:#15803d; }
+  .destino .captura { width:100%; height:auto; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+  .comparar { width:100%; border-collapse:collapse; margin:10px 0 8px; font-size:15px; }
+  .comparar th, .comparar td { text-align:left; padding:10px 12px; border-bottom:1px solid rgba(120,113,108,.3); vertical-align:top; }
+  .comparar tr.nuestro td { font-weight:600; }
+  .comparar caption { text-align:left; font-size:13px; opacity:.75; caption-side:bottom; padding-top:8px; }
+  .seccion-destino { padding:30px 0; }
+  .seccion-destino h2 { margin-top:0; }
+</style>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">Cita<span>·</span>Lista</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/precios">Precios</a>
+      <a href="/sobre-mi">Quién está detrás</a>
+    </nav>
+    <a class="btn sm" href="#probar">Probar gratis</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<div class="wrap">
+  <div class="portada">
+    <span class="pill">Para restaurantes de 5 a 30 mesas</span>
+    <h1>Reservas para tu restaurante por 20 € al mes. Sin comisiones y sin comerciales.</h1>
+    <p class="sub">
+      Me dices cómo trabajas, te lo dejo montado con tus mesas y tus horarios, y lo pruebas
+      tres meses gratis. Todo por correo: nadie te va a llamar para venderte nada.
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="destino">
+    <div>
+      <ul class="ventajas">
+        <li><strong>Cuota fija de 20 € al mes.</strong> Sin comisión por comensal ni por reserva, llenes o no.</li>
+        <li><strong>Libro de reservas, mesas y salas</strong> en el móvil o el ordenador. Dos reservas nunca se quedan la misma mesa.</li>
+        <li><strong>Tus clientes reservan desde tu web, Google o Instagram</strong>, a cualquier hora, y les llega la confirmación por correo.</li>
+        <li><strong>Ficha de cada cliente:</strong> visitas, alergias y quién te ha dejado la mesa vacía.</li>
+        <li><strong>Sin permanencia.</strong> Si no te encaja, lo dejas y no hay nada que cancelar.</li>
+      </ul>
+      <picture>
+        <source srcset="/capturas/04-reservas.webp" type="image/webp">
+        <img class="captura" src="/capturas/04-reservas.jpg" width="1440" height="900" alt="Listado de reservas del día en el panel de Cita-Lista" loading="eager">
+      </picture>
+      <p class="bajo-cta" style="margin-top:12px">
+        ¿Quieres verlo antes? <a href="/demo" target="_blank" rel="noopener">Entra en la demo</a>: un restaurante de ejemplo, sin usuario ni contraseña.
+      </p>
+    </div>
+
+    <form class="formulario" id="form-prueba" method="post" action="/api/contacto" novalidate>
+      <h2 id="probar" style="font-size:1.35em;margin-top:0">Pide tus tres meses de prueba</h2>
+      <p style="margin:0 0 14px;opacity:.85">Tres datos y ya está. Te contesto yo por correo, normalmente el mismo día.</p>
+      <div class="campos dos">
+        <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" required autocomplete="name" enterkeyhint="next"></div>
+        <div class="campo"><label for="f-restaurante">Tu restaurante</label><input id="f-restaurante" name="restaurante" type="text" required autocomplete="organization" enterkeyhint="next"></div>
+      </div>
+      <div class="campos" style="margin-top:12px">
+        <div class="campo"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" enterkeyhint="send"></div>
+      </div>
+      <details class="mas-datos">
+        <summary>Añadir mesas y algo más <span>(opcional)</span></summary>
+        <div>
+          <div class="campos dos">
+            <div class="campo"><label for="f-mesas">¿Cuántas mesas tienes?</label><input id="f-mesas" name="mesas" type="text" inputmode="numeric" placeholder="Por ejemplo, 12"></div>
+            <div class="campo"><label for="f-web">¿Tienes web?</label>
+              <select id="f-web" name="tiene_web">
+                <option value="">Elige una</option>
+                <option>Sí, y funciona bien</option>
+                <option>Sí, pero está anticuada</option>
+                <option>No tengo web</option>
+              </select></div>
+          </div>
+          <div class="campos" style="margin-top:12px">
+            <div class="campo"><label for="f-mensaje">¿Algo que deba saber? Por ejemplo, qué usas ahora</label><textarea id="f-mensaje" name="mensaje" rows="3" maxlength="4000"></textarea></div>
+          </div>
+        </div>
+      </details>
+      <input type="hidden" name="origen" id="f-origen" value="">
+      <input type="hidden" name="preferencia" value="Que me lo montes y lo pruebo yo">
+      <div class="trampa" aria-hidden="true"><label for="f-web-url">No rellenes este campo</label><input id="f-web-url" name="web_url" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="consentimiento"><input id="f-consiento" name="consiento" type="checkbox" required><label for="f-consiento">He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</label></div>
+      <details class="capa-basica">
+        <summary>Información básica sobre protección de datos</summary>
+        <div>
+          <p><strong>Responsable:</strong> Pablo Fernández García (Cita-Lista). Política completa en <a href="/privacidad">/privacidad</a>.</p>
+          <p><strong>Finalidad:</strong> atender tu solicitud, montarte la prueba de tres meses y responderte. No hay newsletter ni envíos que no hayas pedido.</p>
+          <p><strong>Legitimación:</strong> tu consentimiento, que marcas en la casilla de arriba.</p>
+          <p><strong>Destinatarios:</strong> la solicitud se guarda en Supabase y el aviso se entrega a través de Resend, que actúan como encargados del tratamiento. No se ceden tus datos a nadie más ni se usan para publicidad.</p>
+          <p><strong>Conservación:</strong> mientras dure la conversación y, si no contratas, hasta que me pidas que los borre (como mucho, 12 meses sin actividad).</p>
+          <p><strong>Derechos:</strong> acceder, rectificar, suprimir, oponerte y portar tus datos escribiendo a <a href="mailto:pablo.fernandez@cita-lista.es">pablo.fernandez@cita-lista.es</a>. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+        </div>
+      </details>
+      <button class="btn" type="submit">Quiero probarlo 3 meses gratis</button>
+      <p class="aviso-form">Sin tarjeta, sin permanencia y sin llamadas. Si prefieres, escríbeme a <a href="mailto:pablo.fernandez@cita-lista.es">pablo.fernandez@cita-lista.es</a>.</p>
+      <div class="resultado" id="form-resultado" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<section class="seccion-destino" aria-labelledby="t-pasos">
+  <div class="wrap">
+    <h2 id="t-pasos">Cómo funciona</h2>
+    <div class="pasos">
+      <div class="paso"><b>Me escribes</b><p>Con el formulario de arriba. Dos minutos, sin tarjeta.</p></div>
+      <div class="paso"><b>Te lo dejo montado</b><p>Te pregunto por correo tus mesas, salas y horarios, y en uno o dos días tienes el sistema funcionando con tu configuración real.</p><small>Tú no rellenas ningún asistente.</small></div>
+      <div class="paso"><b>Lo pruebas tres meses</b><p>Con reservas de verdad. Si al final no te encaja, no pagas nada.</p><small>Después, 20 € al mes.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-destino" aria-labelledby="t-comparar">
+  <div class="wrap estrecho">
+    <h2 id="t-comparar">Lo que pagas con cada opción</h2>
+    <table class="comparar">
+      <thead><tr><th scope="col"></th><th scope="col">Cuánto cuesta</th><th scope="col">Cobra por reserva</th></tr></thead>
+      <tbody>
+        <tr><td>CoverManager</td><td>Sin tarifa pública; entre 79 y 349 € al mes según comparativas de terceros</td><td>Según el plan</td></tr>
+        <tr><td>TheFork</td><td>Gratis o con cuota, según el plan</td><td>Sí, comisión por comensal en las reservas que llegan por su app</td></tr>
+        <tr class="nuestro"><td>Cita-Lista</td><td>20 € al mes, con los tres primeros meses gratis</td><td>No, nunca</td></tr>
+      </tbody>
+      <caption>Precios de terceros consultados en 2026; pueden cambiar. Desglose en <a href="/precios-covermanager">precios de CoverManager</a> y <a href="/precios-thefork">precios de TheFork</a>.</caption>
+    </table>
+  </div>
+</section>
+
+<section class="seccion-destino" aria-labelledby="t-quien">
+  <div class="wrap estrecho">
+    <h2 id="t-quien">Quién está detrás</h2>
+    <p>
+      Soy Pablo Fernández y Cita-Lista lo hago yo. No hay un equipo comercial ni un centro
+      de llamadas: me escribes, te contesto yo y el sistema te lo configuro yo. Por eso
+      cuesta 20 € y no 150.
+    </p>
+    <p>
+      Todavía no tengo restaurantes que enseñarte, y no me voy a inventar opiniones. Por eso
+      la prueba es de tres meses: prefiero que lo compruebes con tus propias reservas antes
+      de pagar nada. Si empiezas antes del 31 de marzo de 2027, además,
+      <a href="/precios#arranque">la web del restaurante no cuesta los 150 €</a>.
+    </p>
+    <p><a href="/sobre-mi">Más sobre mí y sobre cómo trabajo</a></p>
+  </div>
+</section>
+
+<section class="seccion-destino" aria-labelledby="t-dudas">
+  <div class="wrap estrecho">
+    <h2 id="t-dudas">Dudas habituales</h2>
+    <details><summary><strong>Ya uso otro sistema. ¿Pierdo las reservas que tengo?</strong></summary><p>No. Me pasas las reservas futuras (una exportación o una foto del libro valen) y las cargo yo antes de que cambies. Puedes tener los dos a la vez durante la prueba.</p></details>
+    <details><summary><strong>¿Tengo que dar la tarjeta?</strong></summary><p>No. Durante los tres meses no pagas nada. Al final, si quieres seguir, te paso la forma de pago; si no, se acaba ahí.</p></details>
+    <details><summary><strong>¿Y si dejo de pagar? ¿Qué pasa con mis datos?</strong></summary><p>Te mando tus reservas y tus clientes en un archivo y los borro. Son tuyos.</p></details>
+    <details><summary><strong>¿De verdad no me va a llamar nadie?</strong></summary><p>De verdad. Todo por correo. Si en algún momento prefieres una videollamada, la pides tú.</p></details>
+    <p style="margin-top:22px"><a class="btn" href="#probar">Pedir la prueba de tres meses</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-legal">
+      <span class="enlaces-legales"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Política de privacidad</a></span>
+      <span>© 2026 Cita-Lista · <a href="/sobre-mi">Quién está detrás</a> · <a href="mailto:pablo.fernandez@cita-lista.es">pablo.fernandez@cita-lista.es</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/formulario.js?v=20261211" defer></script>
+</body>
+</html>

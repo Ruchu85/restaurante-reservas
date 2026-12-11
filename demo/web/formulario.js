@@ -19,9 +19,11 @@
   var r = (q.get('r') || '').trim().slice(0, 60);
   var fuente = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign'), q.get('ref')]
     .filter(Boolean).join(' / ').slice(0, 160);
+  var gclid = (q.get('gclid') || '').trim().slice(0, 200);
   if (r) o.r = r;
   if (fuente) o.fuente = fuente;
-  if (r || fuente) guardar(o);
+  if (gclid) { o.gclid = gclid; if (!o.fuente) o.fuente = 'google ads'; }
+  if (r || fuente || gclid) guardar(o);
 
   // Personalización de la portada (solo donde la página lo pide). Se usa
   // textContent, nunca innerHTML: el nombre viene de la URL.
@@ -56,6 +58,8 @@
     }
     var datos = {};
     new FormData(f).forEach(function (v, k) { datos[k] = v; });
+    datos.gclid = o.gclid || '';
+    datos.pagina = location.pathname;
     var texto = boton.textContent;
     boton.disabled = true; boton.textContent = 'Enviando…';
     out.className = 'resultado'; out.textContent = '';
