@@ -8,7 +8,7 @@
 
 - **Precio:** 20 €/mes el sistema de reservas. 0 € por reserva. 150 € una sola vez por la web.
 - **Sin permanencia, sin coste de alta** en el plan de reservas, sin comisión por comensal.
-- **Prueba:** 30 días gratis, sin tarjeta, montado con las mesas y horarios reales del restaurante.
+- **Prueba:** tres meses gratis, sin tarjeta, montado con las mesas y horarios reales del restaurante.
 - **Demo pública:** /demo — se abre sin usuario ni contraseña, con
   datos de un restaurante ficticio.
 - **Contacto:** pablo.fernandez@cita-lista.es

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Llamadas · Cita-Lista</title>
+<style>
+  :root { color-scheme: light dark; --ac:#c2410c; --bd:#e7e5e4; --mu:#78716c; --bg2:#fafaf9; }
+  @media (prefers-color-scheme: dark) { :root { --bd:#44403c; --mu:#a8a29e; --bg2:#1c1917; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:Canvas; border-bottom:1px solid var(--bd); padding:10px 14px; }
+  h1 { font-size:18px; margin:0 0 6px; }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  nav button, .res button, .bar button { border:1px solid var(--bd); background:var(--bg2); color:inherit; border-radius:999px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  nav button[aria-pressed=true] { background:var(--ac); border-color:var(--ac); color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:14px; }
+  details.guion { border:1px solid var(--bd); border-radius:12px; padding:10px 14px; margin-bottom:14px; background:var(--bg2); }
+  details.guion summary { font-weight:600; cursor:pointer; }
+  .guion p { margin:8px 0; }
+  .guion q { quotes:"«" "»"; }
+  .guion .nota { color:var(--mu); font-size:14px; }
+  .card { border:1px solid var(--bd); border-radius:12px; padding:12px 14px; margin:10px 0; }
+  .card.hecho { opacity:.55; }
+  .top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .n { font-weight:650; }
+  .meta { color:var(--mu); font-size:14px; }
+  a.tel { display:inline-block; margin:8px 0 6px; padding:9px 16px; border-radius:10px; background:var(--ac); color:#fff; text-decoration:none; font-weight:600; }
+  .res { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .res button[aria-pressed=true] { background:#166534; border-color:#166534; color:#fff; }
+  textarea { width:100%; margin-top:8px; min-height:44px; border:1px solid var(--bd); border-radius:8px; padding:6px 8px; font:inherit; font-size:14px; background:Canvas; color:inherit; }
+  .bar { display:flex; gap:8px; justify-content:space-between; align-items:center; margin:6px 0 0; font-size:14px; color:var(--mu); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Llamadas · Cita-Lista</h1>
+  <nav id="tabs"></nav>
+  <div class="bar"><span id="cuenta"></span><button id="csv" type="button">Exportar notas (CSV)</button></div>
+</header>
+<main>
+  <details class="guion" open>
+    <summary>Antes de llamar (léelo una vez)</summary>
+    <p><b>Cuándo:</b> martes a jueves, de 10:30 a 12:30 o de 17:00 a 19:00. Nunca en servicio (13:30-16:00, desde 20:30). Lunes, muchos cierran.</p>
+    <p><b>Objetivo de la llamada:</b> no es vender por teléfono. Es conseguir <b>permiso para mandarle la demo por WhatsApp o correo</b> y, si hay interés, una visita o 15 minutos de pantalla compartida. Con ese «sí, mándamelo» ya puedes escribirle sin problema legal.</p>
+    <p><b>Si no está el dueño:</b> <q>¿A qué hora le pillo mejor?</q> Apúntalo y cuelga. No le cuentes el producto al camarero.</p>
+    <p class="nota">Habla como hablas tú. Estas frases son una muleta, no un texto para leer.</p>
+  </details>
+  <details class="guion" id="guion"></details>
+  <details class="guion">
+    <summary>Mensaje para después de la llamada (WhatsApp o correo)</summary>
+    <p class="nota">Solo a quien te ha dicho «mándamelo». Cambia [nombre] y [restaurante]. Mándalo en la misma hora de la llamada, que se acuerde de tu voz.</p>
+    <p id="msg" style="white-space:pre-line">Hola [nombre], soy Pablo, el de la llamada de antes. Te dejo lo que te comentaba:
+
+La demo, con un restaurante de ejemplo (se abre sin registrarse): https://cita-lista.es/demo
+Cómo es una web de restaurante hecha con esto: https://cita-lista.es/ejemplo
+Precios, sin letra pequeña: https://cita-lista.es/precios
+
+Lo que te dije: te lo monto yo con tus mesas y tu carta, tres meses sin pagar nada, y después 20 € al mes si te quedas. Si empiezas antes de finales de marzo, la web va sin los 150 €.
+
+Si te encaja, pásame la carta y cuántas mesas tenéis y en un par de días lo tienes. Y si tienes cualquier duda, llámame a este número.
+
+Un saludo,
+Pablo</p>
+    <button type="button" id="copiar">Copiar mensaje</button>
+  </details>
+  <div id="lista"></div>
+</main>
+<script>
+const DATOS = /*DATOS*/null;
+const TITULOS = /*TITULOS*/null;
+const GUIONES = {
+  A: `<summary>Guion · pagan CoverManager o TheFork</summary>
+<p><q>Hola, buenos días. Soy Pablo Fernández. ¿Hablo con el encargado o con quien lleva las reservas? Te robo un minuto, ¿te pillo bien?</q></p>
+<p><q>Te llamo porque he hecho un programa de reservas para restaurantes, lo llevo yo solo, y he visto que vosotros reserváis con [CoverManager / TheFork]. ¿Más o menos cuánto os viene al mes?</q> <span class="nota">Calla y escucha. Si te da una cifra, apúntala.</span></p>
+<p><q>Yo cobro 20 euros al mes, fijos, sin cobrar nada por comensal. No te pido que cambies nada hoy: te lo monto yo con tus mesas y tus horarios, lo tienes un par de meses en paralelo sin pagar, y comparas. Si no te convence, sigues como estás y no has perdido nada.</q></p>
+<p><q>¿Te mando el enlace por WhatsApp y lo miras con calma? Se abre sin registrarse.</q></p>`,
+  B: `<summary>Guion · ya recibieron el correo</summary>
+<p><q>Hola, buenos días. Soy Pablo Fernández. Os escribí un correo en octubre sobre un sistema de reservas, seguramente se perdió entre los demás. ¿Hablo con quien lleva las reservas?</q></p>
+<p><q>Te lo resumo en medio minuto: te hago la web del restaurante con la carta y un botón de reservar, y detrás un panel para que no se te cruce ninguna mesa. Lo monto yo, no tienes que configurar nada. Ahora mismo estoy buscando los primeros restaurantes: los tres primeros meses no pagas nada, y después son 20 euros al mes con todo.</q></p>
+<p><q>¿Cómo cogéis ahora las reservas, por teléfono?</q> <span class="nota">Si dice que por teléfono y le va bien, pregunta por los no-shows y por las llamadas en mitad del servicio.</span></p>
+<p><q>¿Te mando la demo por WhatsApp?</q></p>`,
+  C: `<summary>Guion · sin web</summary>
+<p><q>Hola, buenos días. Soy Pablo Fernández. ¿Hablo con el dueño o el encargado? Te robo un minuto.</q></p>
+<p><q>Os he encontrado en Google, tenéis unas reseñas buenísimas, pero no tenéis página web, así que quien quiere reservar solo puede llamar. Yo hago webs para restaurantes con la carta y un botón de reservar, y detrás un panel donde ves todas las reservas del día.</q></p>
+<p><q>Estoy empezando y busco los primeros restaurantes con los que trabajar. Te la monto yo, con tu carta y tus fotos, y hasta dentro de tres meses no pagas nada. Si te sirve, son 20 euros al mes con todo incluido. Si no, la quito y ya.</q></p>
+<p><q>¿Te mando por WhatsApp cómo queda una, para que te hagas una idea?</q></p>`,
+};
+const OBJ = `<p><b>Si te dice…</b></p>
+<p><i>«Ya tenemos algo y estamos contentos.»</i> → <q>Perfecto, no te quiero liar. ¿Te mando el enlace por si un día te lo replanteas?</q></p>
+<p><i>«¿Y si tú desapareces?»</i> → <q>Tus clientes se exportan cuando quieras y la web es tuya. No hay permanencia ni nada firmado.</q></p>
+<p><i>«No tengo tiempo para aprender otro programa.»</i> → <q>Por eso lo monto yo. Tú me pasas la carta y las mesas, y en un par de días está.</q></p>
+<p><i>«Mándamelo por correo.»</i> → <q>Claro, ¿a qué correo?</q> (eso ya es permiso: apúntalo)</p>
+<p><i>«¿Cuánto cuesta?»</i> → <q>20 euros al mes, sin comisiones y sin permanencia. Y los primeros tres meses, nada.</q></p>`;
+const RES = ["No contesta", "Llamar luego", "Le mando demo", "Visita / videollamada", "No interesa"];
+const KEY = "citalista-llamadas-v1";
+const est = JSON.parse(localStorage.getItem(KEY) || "{}");
+const guarda = () => localStorage.setItem(KEY, JSON.stringify(est));
+let grupo = "A";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const plat = { covermanager: "CoverManager", thefork: "TheFork" };
+
+function pinta() {
+  document.getElementById("tabs").innerHTML = Object.keys(DATOS).map((k) =>
+    `<button type="button" data-g="${k}" aria-pressed="${k === grupo}">${k} · ${esc(TITULOS[k])} (${DATOS[k].length})</button>`).join("");
+  document.getElementById("guion").innerHTML = GUIONES[grupo] + OBJ;
+  const l = DATOS[grupo];
+  document.getElementById("lista").innerHTML = l.map((r) => {
+    const s = est[r.id] || {};
+    return `<article class="card ${s.res ? "hecho" : ""}" data-id="${r.id}">
+      <div class="top"><span class="n">${esc(r.n)}</span><span class="meta">${esc(r.c)}</span></div>
+      <div class="meta">★ ${r.r ?? "?"} · ${r.rv ?? 0} reseñas${plat[r.p] ? " · usa " + plat[r.p] : ""}${r.w ? ` · <a href="${esc(r.w)}" target="_blank" rel="noopener">web</a>` : " · sin web"}${r.m ? ` · <a href="${esc(r.m)}" target="_blank" rel="noopener">Maps</a>` : ""}</div>
+      <a class="tel" href="tel:${esc(r.t)}">Llamar ${esc(r.t)}</a>
+      <div class="res">${RES.map((x) => `<button type="button" data-r="${x}" aria-pressed="${s.res === x}">${x}</button>`).join("")}</div>
+      <textarea placeholder="Notas: con quién hablaste, cuánto paga, su WhatsApp o correo…">${esc(s.nota || "")}</textarea>
+    </article>`;
+  }).join("");
+  const hechos = Object.values(est).filter((s) => s.res && s.res !== "No contesta" && s.res !== "Llamar luego").length;
+  document.getElementById("cuenta").textContent = `${hechos} conversaciones registradas`;
+}
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("[data-g]");
+  if (g) { grupo = g.dataset.g; pinta(); scrollTo(0, 0); return; }
+  const b = e.target.closest("[data-r]");
+  if (b) {
+    const id = b.closest(".card").dataset.id; est[id] = est[id] || {};
+    est[id].res = est[id].res === b.dataset.r ? "" : b.dataset.r; est[id].f = new Date().toISOString(); guarda(); pinta();
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.tagName !== "TEXTAREA") return;
+  const id = e.target.closest(".card").dataset.id; est[id] = est[id] || {}; est[id].nota = e.target.value; guarda();
+});
+document.getElementById("csv").addEventListener("click", () => {
+  const todos = Object.values(DATOS).flat();
+  const filas = [["id", "restaurante", "ciudad", "telefono", "resultado", "fecha", "notas"]].concat(
+    todos.filter((r) => est[r.id]).map((r) => [r.id, r.n, r.c, r.t, est[r.id].res || "", est[r.id].f || "", est[r.id].nota || ""]));
+  const csv = filas.map((f) => f.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+  a.download = "llamadas-citalista.csv"; a.click();
+});
+document.getElementById("copiar").addEventListener("click", (e) => {
+  navigator.clipboard.writeText(document.getElementById("msg").innerText).then(() => { e.target.textContent = "Copiado"; });
+});
+pinta();
+</script>
+</body>
+</html>
