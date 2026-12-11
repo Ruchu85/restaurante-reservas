@@ -1,0 +1,46 @@
+name: Deploy app · Cloudflare Workers
+
+# OpenNext no genera bien el worker en Windows (rutas con barra invertida:
+# "Dynamic require of /.next/server/middleware-manifest.json"), así que la app
+# se compila y despliega aquí, en Linux. Se lanza a mano: Actions → Run workflow.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      # La imagen OpenGraph se genera en el build y lee la base de datos.
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEXT_PUBLIC_RESTAURANT_SLUG: restaurante-demo
+      NEXT_PUBLIC_APP_URL: https://app.citalista.workers.dev
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build (OpenNext)
+        run: pnpm exec opennextjs-cloudflare build
+      - name: Deploy (wrangler)
+        run: pnpm exec wrangler deploy
+      - name: Comprobar que responde
+        run: |
+          sleep 5
+          for p in / /login /api/keepalive; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$NEXT_PUBLIC_APP_URL$p")
+            echo "$p -> $code"
+            [ "$code" = "200" ] || [ "$code" = "307" ] || exit 1
+          done

@@ -1,0 +1,3 @@
+# Cloudflare Pages. La app (panel + restaurante de ejemplo) vive en otro proyecto.
+/demo      https://reservas-restaurante-demo.vercel.app/demo  307
+/ejemplo   https://reservas-restaurante-demo.vercel.app/      307

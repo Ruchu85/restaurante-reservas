@@ -1,0 +1,25 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/capturas/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fuentes/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+/estilo.css
+  Cache-Control: public, max-age=0, must-revalidate
+/formulario.js
+  Cache-Control: public, max-age=0, must-revalidate
+/calculadora.js
+  Cache-Control: public, max-age=0, must-revalidate
+/sitio.js
+  Cache-Control: public, max-age=0, must-revalidate

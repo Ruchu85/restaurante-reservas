@@ -35,3 +35,8 @@ supabase/.temp/
 *.tsbuildinfo
 next-env.d.ts
 scripts/supabase-keepalive.log
+
+# Cloudflare (OpenNext / wrangler)
+.open-next/
+.wrangler/
+.dev.vars

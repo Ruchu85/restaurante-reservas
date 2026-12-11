@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const RAIZ = process.cwd();
 const SALIDA = path.join(RAIZ, 'public');
-const EXCLUIR = new Set(['public', 'node_modules', 'api', '.vercel', '.git', 'build.mjs', 'package.json', 'package-lock.json', 'vercel.json', 'estilo-v2.css']);
+const EXCLUIR = new Set(['public', 'node_modules', 'api', '.vercel', '.git', 'build.mjs', 'package.json', 'package-lock.json', 'vercel.json', 'estilo-v2.css', 'functions', 'wrangler.toml', '.wrangler']);
 
 async function copiar(origen, destino) {
   const st = await fs.stat(origen);
