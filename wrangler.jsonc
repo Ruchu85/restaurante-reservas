@@ -9,7 +9,7 @@
   "triggers": { "crons": ["0 6 * * *"] },
   "observability": { "enabled": true },
   "vars": {
-    "NEXT_PUBLIC_APP_URL": "https://app.citalista.workers.dev",
+    "NEXT_PUBLIC_APP_URL": "https://app.cita-lista.es",
     "NEXT_PUBLIC_RESTAURANT_SLUG": "restaurante-demo"
   }
 }

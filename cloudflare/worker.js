@@ -26,7 +26,7 @@ export default {
     return out;
   },
   async scheduled(_event, env, ctx) {
-    const url = (env.NEXT_PUBLIC_APP_URL || "https://app.citalista.workers.dev") + "/api/keepalive";
+    const url = (env.NEXT_PUBLIC_APP_URL || "https://app.cita-lista.es") + "/api/keepalive";
     ctx.waitUntil(handler.fetch(new Request(url), env, ctx));
   },
 };
