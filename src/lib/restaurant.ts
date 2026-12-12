@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createAdminClient, getRestaurantId } from "@/lib/supabase/admin";
+import { createAdminClient, getRestaurantId, getRestaurantIdDelEntorno } from "@/lib/supabase/admin";
 import { getStaffSession, type StaffSession } from "@/lib/auth";
 import type { Restaurant, BusinessHours, BlockedDay, RestaurantTable } from "@/types";
 
@@ -35,13 +35,51 @@ export const getRestaurantById = cache(async function getRestaurantById(
 });
 
 /**
- * Restaurante público, resuelto por el slug del entorno.
- * Solo para las páginas públicas de reserva, donde no hay sesión.
+ * Restaurante público, resuelto por el dominio de la petición (ver
+ * `getRestaurantId`). Solo para las páginas públicas de reserva, donde no hay
+ * sesión.
  */
 export async function getRestaurant(): Promise<Restaurant | null> {
   const id = await getRestaurantId();
   if (!id) return null;
   return getRestaurantById(id);
+}
+
+/**
+ * El restaurante de la demo, sin mirar el dominio. Para la portada y la imagen
+ * para compartir, que se cachean por ruta (`revalidate`): leer las cabeceras
+ * las volvería dinámicas en cada visita.
+ */
+export async function getRestaurantDelEntorno(): Promise<Restaurant | null> {
+  const id = await getRestaurantIdDelEntorno();
+  if (!id) return null;
+  return getRestaurantById(id);
+}
+
+/** Restaurante al que pertenece una reserva, a partir de su token público. */
+export async function getRestaurantByToken(token: string): Promise<Restaurant | null> {
+  const admin = createAdminClient();
+  const { data } = await admin
+    .from("reservations")
+    .select("restaurant_id")
+    .eq("confirmation_token", token)
+    .maybeSingle();
+  return data?.restaurant_id ? getRestaurantById(data.restaurant_id as string) : null;
+}
+
+/**
+ * Dirección pública del restaurante para los enlaces de los correos y los
+ * WhatsApp (gestionar o cancelar la reserva): su dominio si lo tiene; si no, la
+ * de la aplicación.
+ */
+export async function urlPublica(admin: Admin, restaurantId: string): Promise<string> {
+  const { data } = await admin
+    .from("restaurants")
+    .select("domain")
+    .eq("id", restaurantId)
+    .maybeSingle();
+  const dominio = (data as { domain: string | null } | null)?.domain;
+  return dominio ? `https://${dominio}` : (process.env.NEXT_PUBLIC_APP_URL ?? "");
 }
 
 /**

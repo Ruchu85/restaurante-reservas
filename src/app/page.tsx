@@ -9,7 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, MapPin, Phone, Star, UtensilsCrossed, Quote, ArrowRight, Mail } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getRestaurant, getBusinessHours } from "@/lib/restaurant";
+import { getRestaurantDelEntorno, getBusinessHours } from "@/lib/restaurant";
 import { toLocalDate, dayOfWeek } from "@/lib/dates";
 import { Motion } from "@/components/landing/Motion";
 import { MenuMovil } from "@/components/landing/MenuMovil";
@@ -74,7 +74,7 @@ const SCHEMA_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Fr
  */
 function fichaSchema(
   nombre: string,
-  restaurant: Awaited<ReturnType<typeof getRestaurant>>,
+  restaurant: Awaited<ReturnType<typeof getRestaurantDelEntorno>>,
   horas: BusinessHours[],
   base: string,
 ) {
@@ -177,7 +177,7 @@ function migasSchema(base: string) {
 const BASE = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const restaurant = await getRestaurant();
+  const restaurant = await getRestaurantDelEntorno();
   const nombre = restaurant?.name ?? "Restaurante";
   const descripcion =
     restaurant?.description ?? "Cocina mediterránea de autor. Reserva tu mesa en dos minutos.";
@@ -200,7 +200,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const restaurant = await getRestaurant();
+  const restaurant = await getRestaurantDelEntorno();
   const timeZone = restaurant?.timezone ?? "Europe/Madrid";
   const hoursData = restaurant ? await getBusinessHours(createAdminClient(), restaurant.id) : [];
 

@@ -8,6 +8,8 @@ export interface Restaurant {
   id: string;
   name: string;
   slug: string;
+  /** Dominio público propio (casapepe.cita-lista.es). Null = demo / app. */
+  domain: string | null;
   address: string | null;
   phone: string | null;
   email: string | null;

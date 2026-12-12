@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { urlPublica } from "@/lib/restaurant";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { PUBLIC_RESERVATION_SELECT } from "@/lib/reservations";
 import { sendCancellationEmail } from "@/lib/email";
@@ -100,13 +101,14 @@ export async function DELETE(
       .maybeSingle();
 
     const restaurant = rest as { name: string; timezone: string | null } | null;
+    const appUrl = await urlPublica(admin, r.restaurant_id);
 
     if (r.guest_email) {
       after(
         sendCancellationEmail({
           reservation: { ...r, status: "cancelled" },
           restaurantName: restaurant?.name ?? "Restaurante",
-          appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "",
+          appUrl,
           timeZone: restaurant?.timezone ?? undefined,
         }),
       );
@@ -115,7 +117,7 @@ export async function DELETE(
       sendCancellationWhatsApp({
         reservation: { ...r, status: "cancelled" },
         restaurantName: restaurant?.name ?? "Restaurante",
-        appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "",
+        appUrl,
         timeZone: restaurant?.timezone ?? undefined,
       }),
     );

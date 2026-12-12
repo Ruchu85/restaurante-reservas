@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import Link from "next/link";
 import { getReservationByToken } from "@/actions/reservations";
-import { getRestaurant } from "@/lib/restaurant";
+import { getRestaurantByToken } from "@/lib/restaurant";
 import { ReservationDetailClient } from "./ReservationDetailClient";
 import type { Metadata } from "next";
 
@@ -16,7 +16,7 @@ export default async function ReservationTokenPage({ params }: Props) {
   const { token } = await params;
   const [{ data: reservation, error }, restaurant] = await Promise.all([
     getReservationByToken(token),
-    getRestaurant(),
+    getRestaurantByToken(token),
   ]);
 
   if (error || !reservation) {

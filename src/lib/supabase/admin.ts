@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { headers } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 
 /**
@@ -24,7 +26,12 @@ export function createAdminClient() {
   );
 }
 
-export async function getRestaurantId(): Promise<string | null> {
+/**
+ * Restaurante del entorno (`NEXT_PUBLIC_RESTAURANT_SLUG`): el de la demo.
+ * Lo usan la portada y la imagen para compartir, que se cachean por ruta y no
+ * pueden depender del dominio de la petición.
+ */
+export async function getRestaurantIdDelEntorno(): Promise<string | null> {
   const slug = process.env.NEXT_PUBLIC_RESTAURANT_SLUG || "restaurante-demo";
   const admin = createAdminClient();
   const { data } = await admin
@@ -34,3 +41,37 @@ export async function getRestaurantId(): Promise<string | null> {
     .single();
   return data?.id ?? null;
 }
+
+/** Dominio de la petición en curso, sin puerto y en minúsculas. */
+async function dominioDeLaPeticion(): Promise<string | null> {
+  try {
+    const h = await headers();
+    const host = h.get("x-forwarded-host") || h.get("host");
+    return host ? host.split(":")[0].toLowerCase() : null;
+  } catch {
+    // Fuera de una petición (build, tareas programadas) no hay cabeceras.
+    return null;
+  }
+}
+
+/**
+ * Restaurante de las páginas públicas de reserva.
+ *
+ * Un solo despliegue sirve a todos los restaurantes: cada uno tiene su dominio
+ * (`casapepe.cita-lista.es`) guardado en `restaurants.domain`. Si el dominio de
+ * la petición no es de ningún restaurante —app.cita-lista.es, localhost—, se usa
+ * el del entorno, que es la demo.
+ */
+export const getRestaurantId = cache(async function getRestaurantId(): Promise<string | null> {
+  const dominio = await dominioDeLaPeticion();
+  if (dominio) {
+    const admin = createAdminClient();
+    const { data } = await admin
+      .from("restaurants")
+      .select("id")
+      .eq("domain", dominio)
+      .maybeSingle();
+    if (data?.id) return data.id as string;
+  }
+  return getRestaurantIdDelEntorno();
+});

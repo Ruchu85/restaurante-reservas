@@ -1,7 +1,31 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+/**
+ * Dominios de la propia aplicación. En cualquier otro (el de un restaurante
+ * cliente, como casapepe.cita-lista.es) la portada `/` es la web de ejemplo del
+ * restaurante de demo, así que se manda directo a su página de reservas.
+ */
+const DOMINIOS_DE_LA_APP = new Set([
+  "app.cita-lista.es",
+  "app.citalista.workers.dev",
+  "localhost",
+  "127.0.0.1",
+]);
+
 export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname === "/") {
+    const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "")
+      .split(":")[0]
+      .toLowerCase();
+    if (host && !DOMINIOS_DE_LA_APP.has(host) && !host.endsWith(".workers.dev")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/reservar";
+      return NextResponse.redirect(url, 307);
+    }
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -57,7 +81,9 @@ export async function middleware(request: NextRequest) {
  *
  * `/dashboard` es lo que hay que proteger; `/login` entra para que el
  * middleware siga refrescando la cookie de sesión al entrar y al salir.
+ * `/` entra solo para mandar a /reservar a quien llega por el dominio de un
+ * restaurante cliente; ahí no se consulta la sesión.
  */
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: ["/", "/dashboard/:path*", "/login"],
 };

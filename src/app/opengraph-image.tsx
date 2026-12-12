@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getRestaurant } from "@/lib/restaurant";
+import { getRestaurantDelEntorno } from "@/lib/restaurant";
 
 /**
  * Tarjeta que se ve al compartir el enlace por WhatsApp o redes.
@@ -18,7 +18,7 @@ export const contentType = "image/png";
 export const alt = "Reserva tu mesa";
 
 export default async function OpengraphImage() {
-  const restaurant = await getRestaurant();
+  const restaurant = await getRestaurantDelEntorno();
   const nombre = restaurant?.name ?? "Restaurante";
   const descripcion = restaurant?.description ?? "Cocina mediterránea de autor";
 

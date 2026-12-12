@@ -1,0 +1,22 @@
+{
+  "nombre": "Casa Pepe",
+  "slug": "casapepe",
+  "telefono": "983 000 000",
+  "email": "reservas@casapepe.es",
+  "direccion": "Calle Mayor 1, Valladolid",
+  "web": "https://casapepe.es",
+  "duracion_minutos": 90,
+  "max_comensales": 10,
+  "usuario": { "email": "pepe@casapepe.es", "nombre": "Pepe" },
+  "mesas": { "interior": "4x2, 6x4, 1x8", "terraza": "5x4" },
+  "horario": {
+    "lunes": "cerrado",
+    "martes": "13:00-16:00",
+    "miercoles": "13:00-16:00",
+    "jueves": "13:00-16:00, 20:30-23:30",
+    "viernes": "13:00-16:00, 20:30-23:30",
+    "sabado": "13:00-16:30, 20:30-23:45",
+    "domingo": "13:00-16:30"
+  },
+  "cierres": ["2026-12-25", "2027-01-01"]
+}

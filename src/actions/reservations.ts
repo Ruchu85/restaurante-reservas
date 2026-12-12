@@ -1,6 +1,7 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { urlPublica } from "@/lib/restaurant";
 import { requireStaff, UNAUTHORIZED } from "@/lib/auth";
 import { isDemoReadOnly, READONLY_DEMO } from "@/lib/demoReadonly";
 import { getRestaurantConfig, validateReservation } from "@/lib/reservationRules";
@@ -471,6 +472,7 @@ export async function cancelReservationByToken(token: string) {
       .eq("id", r.restaurant_id)
       .maybeSingle();
     const restaurant = rest as { name: string; timezone: string | null } | null;
+    const appUrl = await urlPublica(admin, r.restaurant_id);
 
     // `after()` en vez de `void`: sin él, Vercel puede congelar la función en
     // cuanto la acción resuelve y cortar el fetch a Resend/Meta a medias —
@@ -480,7 +482,7 @@ export async function cancelReservationByToken(token: string) {
         sendCancellationEmail({
           reservation: { ...r, status: "cancelled" },
           restaurantName: restaurant?.name ?? "Restaurante",
-          appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "",
+          appUrl,
           timeZone: restaurant?.timezone ?? undefined,
         }),
       );
@@ -489,7 +491,7 @@ export async function cancelReservationByToken(token: string) {
       sendCancellationWhatsApp({
         reservation: { ...r, status: "cancelled" },
         restaurantName: restaurant?.name ?? "Restaurante",
-        appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "",
+        appUrl,
         timeZone: restaurant?.timezone ?? undefined,
       }),
     );
