@@ -50,6 +50,19 @@ interface SendConfirmationParams {
   timeZone?: string;
 }
 
+/**
+ * Remitente con el nombre del restaurante («Casa Pepe <reservas@…>»). La
+ * dirección sale de RESEND_FROM_EMAIL, que puede traer un nombre propio
+ * («Restaurante Demo <…>»): con varios restaurantes en el mismo despliegue,
+ * el comensal tiene que ver el del suyo.
+ */
+export function remitente(restaurantName: string): string {
+  const env = process.env.RESEND_FROM_EMAIL ?? "";
+  const direccion = /<([^>]+)>/.exec(env)?.[1] ?? env.trim();
+  const nombre = restaurantName.replace(/["<>\r\n\\]/g, "").trim();
+  return nombre ? `"${nombre}" <${direccion}>` : env;
+}
+
 export async function sendConfirmationEmail({
   reservation,
   restaurantName,
@@ -199,7 +212,7 @@ export async function sendConfirmationEmail({
     // comprobarlo, un envío que Resend rechaza queda indistinguible de uno
     // que ha ido bien — así se nos pasó por alto el primer fallo real.
     const { error } = await getResend()!.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
+      from: remitente(restaurantName),
       to: reservation.guest_email,
       subject: `Reserva confirmada — ${restaurantName} · ${startTime} del ${date}`,
       html,
@@ -275,7 +288,7 @@ export async function sendCancellationEmail({
 
   try {
     const { error } = await getResend()!.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
+      from: remitente(restaurantName),
       to: reservation.guest_email,
       subject: `Reserva cancelada — ${restaurantName}`,
       html,
