@@ -67,6 +67,8 @@ def cloudflare(metodo, ruta, cuerpo=None):
     cuenta = ENV["CLOUDFLARE_ACCOUNT_ID_TIEMPO"]
     r = _pedir(f"https://api.cloudflare.com/client/v4/{ruta.format(cuenta=cuenta, zona=ZONA_CF)}", metodo, cuerpo,
                {"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    if r is None:  # algunos DELETE responden sin cuerpo
+        return None
     if not r.get("success"):
         raise ErrorApi(str(r.get("errors")))
     return r["result"]
