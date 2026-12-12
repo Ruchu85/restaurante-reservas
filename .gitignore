@@ -40,3 +40,4 @@ scripts/supabase-keepalive.log
 .open-next/
 .wrangler/
 .dev.vars
+__pycache__/
