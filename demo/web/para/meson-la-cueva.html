@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva tu mesa · Mesón La Cueva (vista previa)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Vista previa de la página de reservas de Mesón La Cueva, preparada por Cita-Lista.">
+<meta property="og:title" content="Reserva tu mesa en Mesón La Cueva">
+<meta property="og:description" content="Vista previa preparada por Cita-Lista para Mesón La Cueva.">
+<meta property="og:image" content="https://cita-lista.es/capturas/m4-reservar.jpg">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="preload" href="/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/fuentes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fuentes/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--tinta:#1c1917;--suave:#78716c;--papel:#faf9f7;--linea:#e7e5e4;--acento:#c2410c;--acento-osc:#9a3412;--verde:#15803d}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5;-webkit-font-smoothing:antialiased}
+.aviso{position:sticky;top:0;z-index:5;background:#fff7ed;border-bottom:1px solid #fed7aa;color:#7c2d12;font-size:14px;padding:10px 20px;text-align:center}
+.aviso b{font-weight:650}
+.aviso a{color:inherit;font-weight:650}
+header{background:radial-gradient(120% 140% at 20% 0%,#44403c 0%,#1c1917 55%,#0c0a09 100%);color:#fff;padding:40px 24px 44px}
+header.foto{padding:56px 24px 52px}
+header.foto p,header.foto .local{text-shadow:0 1px 12px rgb(0 0 0 / .5)}
+.cont{max-width:560px;margin:0 auto}
+.local{display:flex;align-items:center;gap:10px;font-size:19px;opacity:.92}
+.local svg{width:22px;height:22px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:clamp(40px,11vw,56px);line-height:1.05;margin:22px 0 12px;letter-spacing:-.01em}
+header p{font-size:17px;color:#e7e5e4;max-width:30em}
+main{padding:32px 24px 48px}
+.pasos{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.paso{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:650;background:#f5f5f4;color:#a8a29e;flex:none;transition:.2s}
+.paso.activo{background:var(--acento);color:#fff}
+.paso.hecho{background:#fed7aa;color:var(--acento-osc)}
+.raya{flex:1;height:3px;background:var(--linea);border-radius:2px}
+h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--suave);margin:4px 0 24px;font-size:16px}
+.etq{display:flex;align-items:center;gap:10px;font-size:17px;margin:22px 0 12px}
+.etq svg{width:22px;height:22px;color:var(--acento)}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.op{font:inherit;font-size:16px;font-weight:600;padding:14px 6px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;color:#44403c;cursor:pointer;transition:.15s}
+.op:hover{border-color:#fdba74}
+.op[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff;box-shadow:0 6px 16px -6px rgb(194 65 12 / .55)}
+.op:disabled{opacity:.35;cursor:not-allowed}
+input,textarea{font:inherit;font-size:17px;width:100%;padding:14px 16px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;color:var(--tinta)}
+input:focus,textarea:focus{outline:2px solid #fdba74;border-color:#fdba74}
+.fecha{margin-top:10px}
+.nota{font-size:14px;color:var(--suave);margin-top:8px;min-height:1.4em}
+.nota.mal{color:#b91c1c}
+.grupo{margin-top:18px}
+.grupo h3{font-size:14px;font-weight:600;color:var(--suave);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.campo{margin-top:14px}
+.campo label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.acciones{display:flex;gap:10px;margin-top:28px}
+.btn{font:inherit;font-size:17px;font-weight:650;border:0;border-radius:14px;padding:16px 22px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--acento);color:#fff;flex:1}
+.btn.pri:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:#f5f5f4;color:#44403c}
+.vista[hidden]{display:none}
+.info{margin-top:44px;padding-top:28px;border-top:1px solid var(--linea);display:grid;gap:22px}
+.info h3{font-size:15px;font-weight:650;margin-bottom:8px}
+.info li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px dashed var(--linea);font-size:15px}
+.info ul{padding:0}
+.info li span:first-child{text-transform:capitalize;color:var(--suave)}
+.dir{font-size:15px;color:#44403c}
+dialog{margin:auto;border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 30px 80px -20px rgb(0 0 0 / .45)}
+dialog::backdrop{background:rgb(12 10 9 / .55);backdrop-filter:blur(2px)}
+.dlg{padding:28px 24px 24px}
+.ok{width:52px;height:52px;border-radius:50%;background:#dcfce7;color:var(--verde);display:grid;place-items:center;margin-bottom:14px}
+.dlg h2{font-size:23px}
+.correo{margin:16px 0;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;background:var(--papel);font-size:14px}
+.correo .de{color:var(--suave);font-size:13px}
+.correo b{display:block;margin:4px 0 6px}
+.dlg .acciones{flex-direction:column}
+.pie{font-size:13px;color:var(--suave);text-align:center;padding:0 24px 32px}
+.pie a{color:inherit}
+@media (max-width:380px){.rejilla{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="aviso"><b>Vista previa</b> preparada para Mesón La Cueva por <a href="https://cita-lista.es/">Cita-Lista</a>. Todavía no acepta reservas reales.</div>
+<header><div class="cont">
+<div class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Mesón La Cueva</div>
+<h1>Reserva tu mesa</h1>
+<p>Tres pasos y confirmación inmediata. Podrás cancelar desde el enlace que te enviamos.</p>
+</div></header>
+<main><div class="cont">
+<div class="pasos" aria-hidden="true"><div class="paso activo" id="p1">1</div><div class="raya"></div><div class="paso" id="p2">2</div><div class="raya"></div><div class="paso" id="p3">3</div></div>
+
+<section class="vista" id="v1">
+<h2>¿Cuándo venís?</h2>
+<p class="sub">Selecciona la fecha y el número de comensales</p>
+<div class="etq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Fecha</div>
+<div class="rejilla" id="dias"></div>
+<input class="fecha" type="date" id="fecha" aria-label="Otra fecha">
+<p class="nota" id="nota-fecha"></p>
+<div class="etq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Número de comensales</div>
+<div class="rejilla" id="pax"></div>
+<div class="acciones"><button class="btn pri" id="a2" disabled>Elegir hora</button></div>
+</section>
+
+<section class="vista" id="v2" hidden>
+<h2>¿A qué hora?</h2>
+<p class="sub" id="resumen2"></p>
+<div id="horas"></div>
+<div class="acciones"><button class="btn sec" data-volver="1">Atrás</button><button class="btn pri" id="a3" disabled>Continuar</button></div>
+</section>
+
+<section class="vista" id="v3" hidden>
+<h2>Tus datos</h2>
+<p class="sub" id="resumen3"></p>
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+<div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
+<div class="campo"><label for="mail">Email (para la confirmación)</label><input id="mail" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+<div class="campo"><label for="notas">¿Alguna alergia o petición?</label><textarea id="notas" rows="2" placeholder="Opcional"></textarea></div>
+<div class="acciones"><button class="btn sec" data-volver="2">Atrás</button><button class="btn pri" id="confirmar">Confirmar reserva</button></div>
+</section>
+
+<div class="info">
+<div><h3>Horario</h3><ul><li><span>lunes</span><span>Cerrado</span></li><li><span>martes</span><span>12:00-24:00</span></li><li><span>miércoles</span><span>12:00-24:00</span></li><li><span>jueves</span><span>12:00-24:00</span></li><li><span>viernes</span><span>12:00-24:00</span></li><li><span>sábado</span><span>12:00-15:00</span></li><li><span>domingo</span><span>12:00-24:00</span></li></ul></div>
+<div><h3>Dónde estamos</h3><p class="dir">Pl. Sta. María, 7, BAJO, Burgos</p></div>
+</div>
+</div></main>
+
+<dialog id="hecho"><div class="dlg">
+<div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2>Así de fácil reservarían vuestros clientes</h2>
+<p class="sub" style="margin-bottom:0">En la versión activada, a tu cliente le llegaría al momento este correo, y la reserva aparecería en vuestro panel:</p>
+<div class="correo"><span class="de">De: Mesón La Cueva</span><b id="asunto-correo"></b><span>Puedes cancelarla desde el enlace del correo si te surge algo.</span></div>
+<p class="sub" style="margin:0 0 4px">Esto es una vista previa: no se ha guardado nada.</p>
+<div class="acciones">
+<a class="btn pri" href="mailto:pablo.fernandez@cita-lista.es?subject=Activar%20Cita-Lista%20en%20Mes%C3%B3n%20La%20Cueva&amp;body=Hola%20Pablo%2C%0A%0AHe%20visto%20la%20vista%20previa%20de%20Mes%C3%B3n%20La%20Cueva%20y%20me%20gustar%C3%ADa%20activarla.%0A%0AMi%20tel%C3%A9fono%3A%20%0A">Activarla gratis 3 meses</a>
+<a class="btn sec" href="https://cita-lista.es/demo" target="_blank" rel="noopener">Ver el panel del restaurante</a>
+<button class="btn sec" id="cerrar" type="button">Volver</button>
+</div>
+</div></dialog>
+
+<p class="pie">Página preparada por Pablo Fernández (<a href="https://cita-lista.es/">Cita-Lista</a>) para enseñársela a Mesón La Cueva. No es la web oficial del restaurante. <a href="https://cita-lista.es/privacidad">Privacidad</a></p>
+
+<script>
+(function(){
+var P=[{"open":{"day":0,"hour":12,"minute":0},"close":{"day":1,"hour":0,"minute":0}},{"open":{"day":2,"hour":12,"minute":0},"close":{"day":3,"hour":0,"minute":0}},{"open":{"day":3,"hour":12,"minute":0},"close":{"day":4,"hour":0,"minute":0}},{"open":{"day":4,"hour":12,"minute":0},"close":{"day":5,"hour":0,"minute":0}},{"open":{"day":5,"hour":12,"minute":0},"close":{"day":6,"hour":0,"minute":0}},{"open":{"day":6,"hour":12,"minute":0},"close":{"day":6,"hour":15,"minute":0}}], LOCAL="Mesón La Cueva";
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var $=function(id){return document.getElementById(id)};
+var est={fecha:null,pax:2,hora:null};
+function hm(m){return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function turnos(d){
+  var out=[];
+  P.forEach(function(p){
+    if(p.open.day!==d)return;
+    var o=p.open.hour*60+(p.open.minute||0);
+    var c=p.close?p.close.hour*60+(p.close.minute||0):1440;
+    if(p.close&&p.close.day!==p.open.day)c+=1440;
+    var cand=[];for(var m=780;m<=930;m+=30)cand.push(m);for(m=1200;m<=1350;m+=30)cand.push(m);
+    var v=cand.filter(function(m){return m>=o&&m<=c-60});
+    if(!v.length){for(m=Math.ceil((o+60)/30)*30;m<=c-60&&v.length<8;m+=30)v.push(m)}
+    out=out.concat(v);
+  });
+  return out.filter(function(m,i,a){return a.indexOf(m)===i}).sort(function(a,b){return a-b});
+}
+function iso(f){return f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0')}
+function deIso(s){var x=s.split('-');return new Date(+x[0],x[1]-1,+x[2])}
+function largo(f){return DIAS[f.getDay()]+' '+f.getDate()+' de '+MESES[f.getMonth()]}
+var hoy=new Date();hoy.setHours(0,0,0,0);
+var dias=[];for(var i=0;i<21&&dias.length<4;i++){var f=new Date(hoy);f.setDate(hoy.getDate()+i);
+  var t=turnos(f.getDay());
+  if(i===0){var ahora=new Date().getHours()*60+new Date().getMinutes();t=t.filter(function(m){return m>ahora+60})}
+  if(t.length)dias.push(f)}
+function boton(txt,sel,fn){var b=document.createElement('button');b.type='button';b.className='op';b.textContent=txt;b.setAttribute('aria-pressed',sel?'true':'false');b.onclick=fn;return b}
+function marcar(cont,b){cont.querySelectorAll('.op').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}
+function elegirFecha(f){
+  est.fecha=f;est.hora=null;$('fecha').value=iso(f);
+  var n=$('nota-fecha');
+  if(!turnos(f.getDay()).length){n.textContent='Ese día '+LOCAL+' está cerrado. Elige otro.';n.className='nota mal';est.fecha=null}
+  else{n.textContent=largo(f);n.className='nota'}
+  $('a2').disabled=!est.fecha;
+}
+dias.forEach(function(f,i){
+  var etq=i===0&&f.getTime()===hoy.getTime()?'Hoy':(f.getTime()-hoy.getTime()===864e5?'Mañana':DIAS[f.getDay()][0].toUpperCase()+DIAS[f.getDay()].slice(1));
+  var b=boton(etq,i===0,function(){marcar($('dias'),b);elegirFecha(f)});$('dias').appendChild(b)});
+$('fecha').min=iso(hoy);
+$('fecha').onchange=function(){if(!this.value)return;$('dias').querySelectorAll('.op').forEach(function(x){x.setAttribute('aria-pressed','false')});elegirFecha(deIso(this.value))};
+for(var k=1;k<=8;k++)(function(k){var b=boton(String(k),k===2,function(){marcar($('pax'),b);est.pax=k});$('pax').appendChild(b)})(k);
+if(dias[0])elegirFecha(dias[0]);
+function ir(n){[1,2,3].forEach(function(i){$('v'+i).hidden=i!==n;$('p'+i).className='paso'+(i===n?' activo':(i<n?' hecho':''))});window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-volver]').forEach(function(b){b.onclick=function(){ir(+b.dataset.volver)}});
+$('a2').onclick=function(){
+  var cont=$('horas');cont.innerHTML='';
+  var t=turnos(est.fecha.getDay());
+  if(est.fecha.getTime()===hoy.getTime()){var ah=new Date().getHours()*60+new Date().getMinutes();t=t.filter(function(m){return m>ah+60})}
+  var grupos=[['Comida',t.filter(function(m){return m<1080})],['Cena',t.filter(function(m){return m>=1080})]];
+  grupos.forEach(function(g){if(!g[1].length)return;var d=document.createElement('div');d.className='grupo';d.innerHTML='<h3>'+g[0]+'</h3>';
+    var r=document.createElement('div');r.className='rejilla';
+    g[1].forEach(function(m){var b=boton(hm(m),false,function(){cont.querySelectorAll('.op').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');est.hora=m;$('a3').disabled=false});r.appendChild(b)});
+    d.appendChild(r);cont.appendChild(d)});
+  $('resumen2').textContent=largo(est.fecha)+' · '+est.pax+(est.pax===1?' persona':' personas');
+  $('a3').disabled=true;ir(2)};
+$('a3').onclick=function(){$('resumen3').textContent=largo(est.fecha)+' a las '+hm(est.hora)+' · '+est.pax+(est.pax===1?' persona':' personas');ir(3)};
+$('confirmar').onclick=function(){
+  var f=est.fecha;
+  $('asunto-correo').textContent='Reserva confirmada — '+LOCAL+' · '+hm(est.hora)+' del '+f.getDate()+'/'+(f.getMonth()+1)+'/'+f.getFullYear();
+  $('hecho').showModal()};
+$('cerrar').onclick=function(){$('hecho').close()};
+})();
+</script>
+</body>
+</html>
