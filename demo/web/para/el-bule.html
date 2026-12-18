@@ -81,7 +81,7 @@ dialog::backdrop{background:rgb(12 10 9 / .55);backdrop-filter:blur(2px)}
 <body>
 <div class="aviso"><b>Vista previa</b> preparada para El Bule por <a href="https://cita-lista.es/">Cita-Lista</a>. Todavía no acepta reservas reales.</div>
 <header class="foto"><div class="cont">
-<div class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>El Bule</div>
+<div class="local">El Bule</div>
 <h1>Reserva tu mesa</h1>
 <p>Tres pasos y confirmación inmediata. Podrás cancelar desde el enlace que te enviamos.</p>
 </div></header>
@@ -126,11 +126,11 @@ dialog::backdrop{background:rgb(12 10 9 / .55);backdrop-filter:blur(2px)}
 <dialog id="hecho"><div class="dlg">
 <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
 <h2>Así de fácil reservarían vuestros clientes</h2>
-<p class="sub" style="margin-bottom:0">En la versión activada, a tu cliente le llegaría al momento este correo, y la reserva aparecería en vuestro panel:</p>
+<p class="sub" style="margin-bottom:0">En la versión activada, a vuestro cliente le llegaría al momento este correo, y la reserva aparecería en vuestro panel:</p>
 <div class="correo"><span class="de">De: El Bule</span><b id="asunto-correo"></b><span>Puedes cancelarla desde el enlace del correo si te surge algo.</span></div>
 <p class="sub" style="margin:0 0 4px">Esto es una vista previa: no se ha guardado nada.</p>
 <div class="acciones">
-<a class="btn pri" href="mailto:pablo.fernandez@cita-lista.es?subject=Activar%20Cita-Lista%20en%20El%20Bule&amp;body=Hola%20Pablo%2C%0A%0AHe%20visto%20la%20vista%20previa%20de%20El%20Bule%20y%20me%20gustar%C3%ADa%20activarla.%0A%0AMi%20tel%C3%A9fono%3A%20%0A">Activarla gratis 3 meses</a>
+<a class="btn pri" href="mailto:pablo.fernandez@cita-lista.es?subject=Activar%20Cita-Lista%20en%20El%20Bule&amp;body=Hola%20Pablo%2C%0A%0AHemos%20visto%20la%20vista%20previa%20de%20El%20Bule%20y%20queremos%20activarla.%0A">Activarla gratis 3 meses</a>
 <a class="btn sec" href="https://cita-lista.es/demo" target="_blank" rel="noopener">Ver el panel del restaurante</a>
 <button class="btn sec" id="cerrar" type="button">Volver</button>
 </div>
@@ -147,6 +147,7 @@ var $=function(id){return document.getElementById(id)};
 var est={fecha:null,pax:2,hora:null};
 function hm(m){return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function turnos(d){
+  if(!P.length)return [780,810,840,870,900,1200,1230,1260,1290,1320];
   var out=[];
   P.forEach(function(p){
     if(p.open.day!==d)return;
